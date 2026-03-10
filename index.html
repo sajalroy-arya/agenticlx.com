@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic LX — AI Reception for WhatsApp-First Businesses</title>
+  <meta name="description"
+    content="Agentic LX is an AI-powered reception system built for businesses that run on WhatsApp. Never miss a lead. Always respond. Always on brand." />
+  <meta property="og:title" content="Agentic LX — AI Reception System" />
+  <meta property="og:description" content="The AI reception layer for WhatsApp-first businesses." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ─── RESET ─────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    /* ─── TOKENS ─────────────────────────────────────── */
+    :root {
+      --parchment: #F4EFE6;
+      --navy: #0C1A27;
+      --copper: #C17F3E;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Mono', 'Courier New', monospace;
+      --track: 0.08em;
+      --track-wide: 0.18em;
+    }
+
+    /* ─── BASE ───────────────────────────────────────── */
+    body {
+      background: var(--parchment);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.82rem;
+      letter-spacing: var(--track);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--navy);
+      color: var(--parchment);
+    }
+
+    /* ─── UTILITY ────────────────────────────────────── */
+    .copper {
+      color: var(--copper);
+    }
+
+    .italic {
+      font-style: italic;
+      font-family: var(--font-display);
+      font-weight: 300;
+    }
+
+    .on-dark {
+      background: var(--navy);
+      color: var(--parchment);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    /* ─── NAV ────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      transition: background 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(244, 239, 230, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(12, 26, 39, 0.08);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--navy);
+      justify-self: start;
+    }
+
+    .nav-logo span {
+      color: var(--copper);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      list-style: none;
+      justify-self: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    .nav-cta {
+      justify-self: end;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--parchment);
+      background: var(--navy);
+      padding: 0.55rem 1.35rem;
+      border-radius: 100px;
+      border: 1px solid var(--navy);
+      transition: background 0.22s, color 0.22s;
+    }
+
+    .nav-cta:hover {
+      background: transparent;
+      color: var(--navy);
+    }
+
+    /* ─── HERO ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      align-items: center;
+      padding: 0 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Staircase headline */
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(4.2rem, 7.5vw, 8rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-headline .line-1 {
+      display: block;
+      padding-left: 0;
+    }
+
+    .hero-headline .line-2 {
+      display: block;
+      padding-left: clamp(1.5rem, 3.5vw, 3.5rem);
+    }
+
+    .hero-headline .line-3 {
+      display: block;
+      padding-left: clamp(3rem, 7vw, 7rem);
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--copper);
+    }
+
+    /* Copper rule 40px */
+    .hero-rule {
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--copper);
+      margin: 2.8rem 0 1.8rem;
+    }
+
+    .hero-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+      opacity: 0.5;
+      text-transform: uppercase;
+    }
+
+    .hero-actions {
+      margin-top: 4rem;
+      display: flex;
+      align-items: center;
+      gap: 2.8rem;
+    }
+
+    .hero-link {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      color: var(--navy);
+      opacity: 0.6;
+      transition: opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-link:hover {
+      opacity: 1;
+    }
+
+    .hero-link-primary {
+      opacity: 0.9;
+      border-bottom: 1px solid var(--copper);
+      padding-bottom: 1px;
+    }
+
+    .hero-link-primary:hover {
+      color: var(--copper);
+      opacity: 1;
+    }
+
+    /* ─── FEED (right side) ─────────────────────────── */
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    .feed-wrap {
+      position: relative;
+      height: 340px;
+      width: 260px;
+    }
+
+    /* Vertical line */
+    .feed-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--copper);
+      transform-origin: top;
+      animation: linePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes linePulse {
+
+      0%,
+      100% {
+        opacity: 0.25;
+      }
+
+      50% {
+        opacity: 0.9;
+      }
+    }
+
+    /* Glowing dot on the line */
+    .feed-dot {
+      position: absolute;
+      left: -3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--copper);
+      animation: dotMove 6s ease-in-out infinite;
+      box-shadow: 0 0 8px 2px rgba(193, 127, 62, 0.4);
+    }
+
+    @keyframes dotMove {
+      0% {
+        top: 0%;
+        opacity: 1;
+      }
+
+      100% {
+        top: 100%;
+        opacity: 0.3;
+      }
+    }
+
+    /* Feed items */
+    .feed-items {
+      position: absolute;
+      left: 22px;
+      top: 0;
+      bottom: 0;
+      width: 220px;
+      list-style: none;
+    }
+
+    .feed-item {
+      position: absolute;
+      opacity: 0;
+      left: 0;
+      animation: feedFade 12s ease-in-out infinite;
+    }
+
+    .feed-item:nth-child(1) {
+      top: 5%;
+      animation-delay: 0s;
+    }
+
+    .feed-item:nth-child(2) {
+      top: 36%;
+      animation-delay: 4s;
+    }
+
+    .feed-item:nth-child(3) {
+      top: 67%;
+      animation-delay: 8s;
+    }
+
+    @keyframes feedFade {
+      0% {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      8% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      33% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      42% {
+        opacity: 0;
+        transform: translateY(-3px);
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    .feed-event {
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      opacity: 0.8;
+      white-space: nowrap;
+    }
+
+    .feed-time {
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      opacity: 0.38;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .feed-tick {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--copper);
+      opacity: 0.6;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+
+    /* ─── TICKER ─────────────────────────────────────── */
+    .ticker-wrap {
+      border-top: 1px solid rgba(12, 26, 39, 0.12);
+      border-bottom: 1px solid rgba(12, 26, 39, 0.12);
+      overflow: hidden;
+      padding: 0.85rem 0;
+      background: var(--parchment);
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 0 2rem;
+      font-size: 0.65rem;
+      letter-spacing: var(--track-wide);
+      text-transform: uppercase;
+      opacity: 0.45;
+    }
+
+    .ticker-dot {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      background: var(--copper);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes ticker {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+
+    /* ─── SOLUTION (was: #what) ─────────────────────── */
+    #solution {
+      padding: 9rem 3rem;
+      display: grid;
+      grid-template-columns: 4fr 6fr;
+      gap: 8rem;
+      align-items: start;
+    }
+
+    .sol-left {
+      position: sticky;
+      top: 8rem;
+    }
+
+    .sol-heading {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 6vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+    }
+
+    .sol-heading .underlined {
+      display: inline-block;
+      position: relative;
+    }
+
+    .sol-heading .underlined::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background: var(--copper);
+    }
+
+    .sol-eyebrow {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.35;
+      margin-bottom: 2rem;
+      display: block;
+    }
+
+    .sol-right {
+      padding-top: 1rem;
+    }
+
+    /* Capability rows */
+    .cap-list {
+      list-style: none;
+      border-top: 1px solid rgba(12, 26, 39, 0.1);
+    }
+
+    .cap-item {
+      padding: 2.2rem 0;
+      border-bottom: 1px solid rgba(12, 26, 39, 0.1);
+      position: relative;
+      cursor: default;
+      overflow: hidden;
+    }
+
+    /* Expanding copper rule on hover */
+    .cap-item::before {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--copper);
+      transition: width 0.4s ease;
+    }
+
+    .cap-item:hover::before {
+      width: 100%;
+    }
+
+    .cap-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2vw, 2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .cap-tag {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--copper);
+      font-weight: 300;
+      opacity: 0.8;
+    }
+
+    .cap-desc {
+      font-size: 0.73rem;
+      line-height: 2;
+      letter-spacing: 0.06em;
+      opacity: 0.5;
+      max-width: 52ch;
+    }
+
+    /* ─── PROBLEM ─────────────────────────────────────── */
+    #problem {
+      background: var(--navy);
+      color: var(--parchment);
+      padding: 9rem 3rem 10rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Giant copper 60% bleeds off bottom-right */
+    .prob-bg-num {
+      position: absolute;
+      bottom: -4rem;
+      right: -2rem;
+      font-family: var(--font-display);
+      font-size: 20vw;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      color: var(--copper);
+      opacity: 0.12;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .prob-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 68ch;
+    }
+
+    .prob-eyebrow {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.35;
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .prob-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--copper);
+    }
+
+    .prob-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.8rem;
+      color: var(--parchment);
+    }
+
+    .prob-body {
+      font-size: 0.78rem;
+      line-height: 2.1;
+      letter-spacing: 0.06em;
+      opacity: 0.55;
+      margin-bottom: 4.5rem;
+      max-width: 52ch;
+    }
+
+    /* Numbered typographic list */
+    .prob-list {
+      list-style: none;
+      border-top: 1px solid rgba(193, 127, 62, 0.2);
+    }
+
+    .prob-list-item {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 1.5rem;
+      align-items: baseline;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid rgba(193, 127, 62, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .prob-list-item.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .prob-n {
+      font-size: 0.6rem;
+      color: var(--copper);
+      letter-spacing: 0.14em;
+      font-family: var(--font-body);
+      padding-top: 0.1rem;
+    }
+
+    .prob-text {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      line-height: 1.7;
+      opacity: 0.75;
+      color: var(--parchment);
+    }
+
+
+    /* ─── HOW ─────────────────────────────────────────── */
+    #how {
+      padding: 9rem 3rem;
+      position: relative;
+    }
+
+    .how-header {
+      margin-bottom: 6rem;
+      display: flex;
+      align-items: baseline;
+      gap: 4rem;
+    }
+
+    .how-section-label {
+      font-size: 0.65rem;
+      letter-spacing: var(--track-wide);
+      text-transform: uppercase;
+      opacity: 0.4;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .how-section-label::before {
+      content: '03';
+      color: var(--copper);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      opacity: 1;
+    }
+
+    .how-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .how-headline em {
+      font-style: italic;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid rgba(12, 26, 39, 0.12);
+    }
+
+    .step {
+      padding: 4rem 3rem 4rem 0;
+      border-right: 1px solid rgba(12, 26, 39, 0.12);
+      position: relative;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+
+    .step:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .step.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .step-big-num {
+      font-family: var(--font-display);
+      font-size: 7rem;
+      font-weight: 300;
+      line-height: 1;
+      opacity: 0.06;
+      letter-spacing: -0.04em;
+      position: absolute;
+      top: 2.5rem;
+      right: 2rem;
+      user-select: none;
+    }
+
+    .step-num {
+      font-size: 0.62rem;
+      color: var(--copper);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.8rem;
+      display: block;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .step-desc {
+      font-size: 0.74rem;
+      line-height: 1.85;
+      opacity: 0.5;
+      max-width: 28ch;
+    }
+
+    /* ─── FOR WHO ─────────────────────────────────────── */
+    #who {
+      background: var(--navy);
+      color: var(--parchment);
+      padding: 9rem 3rem;
+      display: grid;
+      grid-template-columns: 6fr 4fr;
+      gap: 6rem;
+      align-items: end;
+      position: relative;
+    }
+
+    .who-section-label {
+      font-size: 0.65rem;
+      letter-spacing: var(--track-wide);
+      text-transform: uppercase;
+      opacity: 0.4;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .who-section-label::before {
+      content: '04';
+      color: var(--copper);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      opacity: 1;
+    }
+
+    .who-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .who-headline em {
+      font-style: italic;
+      color: var(--copper);
+    }
+
+    .who-list {
+      margin-top: 4rem;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .who-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(244, 239, 230, 0.1);
+      font-size: 0.78rem;
+      letter-spacing: var(--track);
+      opacity: 0.7;
+    }
+
+    .who-item::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--copper);
+      flex-shrink: 0;
+    }
+
+    .who-right {
+      padding-bottom: 0.5rem;
+    }
+
+    .who-pull {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.6;
+      opacity: 0.55;
+      border-left: 1px solid var(--copper);
+      padding-left: 1.5rem;
+    }
+
+    /* ─── PROOF ───────────────────────────────────────── */
+    #proof {
+      padding: 9rem 3rem;
+      position: relative;
+    }
+
+    .proof-header {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      align-items: baseline;
+      margin-bottom: 5rem;
+    }
+
+    .proof-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .proof-headline em {
+      font-style: italic;
+    }
+
+    .proof-section-label {
+      font-size: 0.65rem;
+      letter-spacing: var(--track-wide);
+      text-transform: uppercase;
+      opacity: 0.4;
+      text-align: right;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      justify-content: flex-end;
+    }
+
+    .proof-section-label::before {
+      content: '05';
+      color: var(--copper);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      opacity: 1;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid rgba(12, 26, 39, 0.12);
+    }
+
+    .testi {
+      padding: 3.5rem 4rem 3.5rem 0;
+      border-right: 1px solid rgba(12, 26, 39, 0.12);
+      border-bottom: 1px solid rgba(12, 26, 39, 0.12);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    .testi:nth-child(2) {
+      padding-left: 4rem;
+      padding-right: 0;
+      border-right: none;
+    }
+
+    .testi:nth-child(3) {
+      border-bottom: none;
+    }
+
+    .testi:nth-child(4) {
+      padding-left: 4rem;
+      padding-right: 0;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .testi.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .testi-text {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.55;
+      letter-spacing: -0.005em;
+      margin-bottom: 2rem;
+    }
+
+    .testi-author {
+      font-size: 0.65rem;
+      letter-spacing: var(--track-wide);
+      text-transform: uppercase;
+      opacity: 0.45;
+    }
+
+    .testi-author strong {
+      color: var(--navy);
+      opacity: 1;
+      font-weight: 400;
+      letter-spacing: var(--track-wide);
+    }
+
+    .testi-rule {
+      width: 1.5rem;
+      height: 1px;
+      background: var(--copper);
+      margin-bottom: 1.2rem;
+    }
+
+    /* ─── CUSTOM CURSOR ───────────────────────────────── */
+    * {
+      cursor: none;
+    }
+
+    #cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--navy);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: background 0.2s;
+    }
+
+    /* ─── PAGE-LOAD FADE ──────────────────────────────── */
+    .load-fade {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: loadIn 0.7s ease forwards;
+    }
+
+    @keyframes loadIn {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ─── FINAL CTA ───────────────────────────────────── */
+    #cta {
+      background: var(--parchment);
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 3rem;
+    }
+
+    /* Ambient rotating copper ring — top-right */
+    .cta-circle {
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 1px solid var(--copper);
+      opacity: 0.25;
+      animation: slowSpin 28s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes slowSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Inner content — slightly left of center for visual tension */
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      margin-left: 6%;
+      max-width: 72ch;
+    }
+
+    .cta-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3.8rem, 7vw, 7.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 0;
+      color: var(--navy);
+    }
+
+    .cta-headline-em {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(3.8rem, 7vw, 7.5rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--copper);
+      margin-bottom: 3.5rem;
+    }
+
+    .cta-sub {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      opacity: 0.45;
+      margin-bottom: 3rem;
+      line-height: 1.5;
+    }
+
+    .cta-wa-link {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--navy);
+      opacity: 0.7;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      position: relative;
+      transition: color 0.25s, opacity 0.25s;
+      padding-bottom: 2px;
+    }
+
+    .cta-wa-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--copper);
+      transition: width 0.28s ease;
+    }
+
+    .cta-wa-link:hover {
+      color: var(--copper);
+      opacity: 1;
+    }
+
+    .cta-wa-link:hover::after {
+      width: 100%;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      color: var(--parchment);
+      padding: 0 3rem 0;
+      border-top: 1px solid var(--copper);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 4rem;
+      padding: 5rem 0 4rem;
+      border-bottom: 1px solid rgba(244, 239, 230, 0.07);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--parchment);
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-brand span {
+      color: var(--copper);
+    }
+
+    .footer-tagline {
+      font-size: 0.62rem;
+      opacity: 0.3;
+      letter-spacing: 0.14em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .footer-col-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--copper);
+      opacity: 0.6;
+      margin-bottom: 1.4rem;
+      display: block;
+    }
+
+    .footer-col-links {
+      list-style: none;
+    }
+
+    .footer-col-links li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-col-links a {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--parchment);
+      opacity: 0.35;
+      transition: opacity 0.22s, color 0.22s;
+    }
+
+    .footer-col-links a:hover {
+      opacity: 0.85;
+      color: var(--parchment);
+    }
+
+    .footer-wa-link {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--parchment);
+      opacity: 0.55;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.25s, opacity 0.25s;
+    }
+
+    .footer-wa-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--copper);
+      transition: width 0.28s ease;
+    }
+
+    .footer-wa-link:hover {
+      color: var(--copper);
+      opacity: 1;
+    }
+
+    .footer-wa-link:hover::after {
+      width: 100%;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 0;
+      gap: 2rem;
+    }
+
+    .footer-copy {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      opacity: 0.25;
+      line-height: 1.5;
+    }
+
+    .footer-status {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      opacity: 0.35;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      flex-shrink: 0;
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    /* ─── TESTIMONIALS ───────────────────────────────── */
+    #testimonials {
+      background: var(--parchment);
+      padding: 10rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Giant decorative opening quote — purely atmospheric */
+    .testi-deco-quote {
+      position: absolute;
+      top: -2rem;
+      left: -0.25em;
+      font-family: var(--font-display);
+      font-size: 15vw;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1;
+      color: var(--copper);
+      opacity: 0.07;
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .testi-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .testi-col {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .testi-col.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .testi-quote-text {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.55;
+      letter-spacing: -0.005em;
+      color: var(--navy);
+      margin-bottom: 2rem;
+    }
+
+    .testi-thin-rule {
+      width: 100%;
+      height: 1px;
+      background: var(--copper);
+      opacity: 0.55;
+      margin-bottom: 1.5rem;
+      border: none;
+    }
+
+    .testi-attrib {
+      font-family: var(--font-body);
+      font-size: 0.63rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+      opacity: 0.45;
+      line-height: 1.6;
+    }
+
+    .testi-attrib strong {
+      display: block;
+      opacity: 0.85;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+    }
+
+    /* ─── PRICING ─────────────────────────────────────── */
+    #pricing {
+      background: var(--navy);
+      color: var(--parchment);
+      padding: 10rem 3rem;
+      position: relative;
+    }
+
+    .pricing-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 5rem;
+      color: var(--parchment);
+    }
+
+    .pricing-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-top: 1px solid rgba(193, 127, 62, 0.25);
+    }
+
+    .pricing-col {
+      padding: 3.5rem 3.5rem 3.5rem 0;
+      border-right: 1px solid rgba(193, 127, 62, 0.25);
+      position: relative;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .pricing-col:last-child {
+      border-right: none;
+      padding-left: 3.5rem;
+      padding-right: 0;
+    }
+
+    .pricing-col:nth-child(2) {
+      padding-left: 3.5rem;
+    }
+
+    .pricing-col.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .pricing-tier {
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .pricing-most-chosen {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      color: var(--parchment);
+      opacity: 0.4;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .pricing-price {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 4.5vw, 4.8rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--parchment);
+      margin-bottom: 0.4rem;
+    }
+
+    .pricing-period {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      opacity: 0.35;
+      margin-bottom: 2.5rem;
+      display: block;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 3rem;
+    }
+
+    .pricing-features li {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      line-height: 1.5;
+      opacity: 0.6;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(244, 239, 230, 0.07);
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+
+    .pricing-features li::before {
+      content: '—';
+      color: var(--copper);
+      opacity: 0.7;
+      flex-shrink: 0;
+      font-size: 0.65rem;
+    }
+
+    .pricing-cta-link {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--parchment);
+      opacity: 0.55;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: opacity 0.2s;
+      border-bottom: 1px solid rgba(193, 127, 62, 0.35);
+      padding-bottom: 1px;
+    }
+
+    .pricing-cta-link:hover {
+      opacity: 1;
+      color: var(--copper);
+    }
+
+    .pricing-tagline {
+      text-align: center;
+      margin-top: 5rem;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      opacity: 0.3;
+      text-transform: uppercase;
+    }
+
+    .pricing-tagline span {
+      margin: 0 0.6rem;
+      color: var(--copper);
+      opacity: 0.7;
+    }
+
+    /* ─── REVEAL ANIMATION ───────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 1.4rem 1.5rem;
+      }
+
+      nav::after {
+        left: 1.5rem;
+        right: 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 0 1.5rem 4rem;
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      #what {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding: 6rem 1.5rem;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        border-right: none;
+        padding: 3rem 0;
+        border-bottom: 1px solid rgba(12, 26, 39, 0.12);
+      }
+
+      #problem .problem-inner {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        padding: 0 1.5rem;
+      }
+
+      #who {
+        grid-template-columns: 1fr;
+        padding: 6rem 1.5rem;
+      }
+
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+
+      .testi {
+        padding: 2.5rem 0;
+        border-right: none;
+        border-bottom: 1px solid rgba(12, 26, 39, 0.12);
+      }
+
+      .testi:nth-child(2) {
+        padding-left: 0;
+      }
+
+      .testi:nth-child(4) {
+        padding-left: 0;
+        border-bottom: none;
+      }
+
+      .proof-header {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .proof-section-label {
+        justify-content: flex-start;
+      }
+
+      #cta {
+        padding: 6rem 1.5rem;
+        align-items: flex-start;
+      }
+
+      .cta-inner {
+        margin-left: 0;
+        max-width: 100%;
+      }
+
+      .cta-circle {
+        display: none;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 3.5rem 0 2.5rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      #proof {
+        padding: 6rem 1.5rem;
+      }
+
+      #how {
+        padding: 6rem 1.5rem;
+      }
+
+      .how-header {
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      /* Testimonials & Pricing responsive */
+      #testimonials {
+        padding: 7rem 1.5rem;
+      }
+
+      .testi-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+
+      .testi-deco-quote {
+        font-size: 30vw;
+      }
+
+      #pricing {
+        padding: 7rem 1.5rem;
+      }
+
+      .pricing-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-col {
+        border-right: none;
+        padding: 3rem 0;
+        border-bottom: 1px solid rgba(193, 127, 62, 0.2);
+      }
+
+      .pricing-col:last-child {
+        padding-left: 0;
+        border-bottom: none;
+      }
+
+      .pricing-col:nth-child(2) {
+        padding-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────────── -->
+  <nav id="site-nav">
+    <a href="#" class="nav-logo">Agentic<span>.</span>LX</a>
+    <ul class="nav-links">
+      <li><a href="#solution">Product</a></li>
+      <li><a href="#how">Process</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Get Access</a>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-left">
+      <h1 class="hero-headline">
+        <span class="line-1">Every lead.</span>
+        <span class="line-2">Received.</span>
+        <span class="line-3"><em>Converted.</em></span>
+      </h1>
+      <span class="hero-rule" aria-hidden="true"></span>
+      <p class="hero-sub">WhatsApp AI Reception — built for businesses that never stop</p>
+      <div class="hero-actions">
+        <a href="#proof" class="hero-link hero-link-primary">See it in action →</a>
+        <a href="#how" class="hero-link">Read how it works</a>
+      </div>
+    </div>
+    <div class="hero-right" aria-hidden="true">
+      <div class="feed-wrap">
+        <span class="feed-line"></span>
+        <span class="feed-dot"></span>
+        <ul class="feed-items">
+          <li class="feed-item">
+            <span class="feed-event"><span class="feed-tick"></span>Lead qualified</span>
+            <span class="feed-time">2:47 AM · just now</span>
+          </li>
+          <li class="feed-item">
+            <span class="feed-event"><span class="feed-tick"></span>Booking confirmed</span>
+            <span class="feed-time">3:12 AM · just now</span>
+          </li>
+          <li class="feed-item">
+            <span class="feed-event"><span class="feed-tick"></span>Follow-up sent</span>
+            <span class="feed-time">6:01 AM · just now</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TICKER ────────────────────────────────────────── -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <!-- duplicated for seamless loop -->
+      <span class="ticker-item"><span class="ticker-dot"></span>Lead qualification</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Appointment booking</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>24/7 availability</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Multi-language</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>CRM integration</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Human handoff</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>WhatsApp-native</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Zero missed leads</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Lead qualification</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Appointment booking</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>24/7 availability</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Multi-language</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>CRM integration</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Human handoff</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>WhatsApp-native</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Zero missed leads</span>
+    </div>
+  </div>
+
+  <!-- ─── PROBLEM ────────────────────────────────────────── -->
+  <section id="problem" class="on-dark">
+    <div class="prob-bg-num" aria-hidden="true">60%</div>
+    <div class="prob-inner">
+      <p class="prob-eyebrow">The cost of silence</p>
+      <h2 class="prob-headline reveal">
+        60% of your WhatsApp leads<br>
+        will never hear from you again.
+      </h2>
+      <p class="prob-body">
+        Not because you don't care. Because the gap between
+        inquiry and reply is where revenue disappears.
+        Silently. Every night.
+      </p>
+      <ol class="prob-list">
+        <li class="prob-list-item">
+          <span class="prob-n">01</span>
+          <span class="prob-text">Lead messages at 11 PM.</span>
+        </li>
+        <li class="prob-list-item">
+          <span class="prob-n">02</span>
+          <span class="prob-text">Team is offline. No reply.</span>
+        </li>
+        <li class="prob-list-item">
+          <span class="prob-n">03</span>
+          <span class="prob-text">Competitor replied in 8 seconds.</span>
+        </li>
+        <li class="prob-list-item">
+          <span class="prob-n">04</span>
+          <span class="prob-text">You wake up to a cold conversation.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ─── SOLUTION ───────────────────────────────────────── -->
+  <section id="solution">
+    <div class="sol-left">
+      <span class="sol-eyebrow">What Agentic LX does</span>
+      <h2 class="sol-heading reveal">
+        Five<br>
+        <span class="underlined">Capabilities.</span>
+      </h2>
+    </div>
+    <div class="sol-right">
+      <ul class="cap-list">
+        <li class="cap-item">
+          <div class="cap-name">
+            Instant Reply
+            <span class="cap-tag">Under 3 seconds · 24/7</span>
+          </div>
+          <p class="cap-desc">Every inbound message answered within seconds — regardless of the hour, the day, or how
+            many come in at once.</p>
+        </li>
+        <li class="cap-item">
+          <div class="cap-name">
+            Lead Qualification
+            <span class="cap-tag">Intent scoring · Auto-routing</span>
+          </div>
+          <p class="cap-desc">Asks the right questions, reads between the lines, and routes only high-intent leads to
+            your team — in real time.</p>
+        </li>
+        <li class="cap-item">
+          <div class="cap-name">
+            Appointment Booking
+            <span class="cap-tag">Calendar sync · In-thread</span>
+          </div>
+          <p class="cap-desc">Slots, confirms, and reschedules meetings directly in the WhatsApp conversation. No forms.
+            No friction.</p>
+        </li>
+        <li class="cap-item">
+          <div class="cap-name">
+            CRM Logging
+            <span class="cap-tag">Auto-tagged · Zero manual entry</span>
+          </div>
+          <p class="cap-desc">Every conversation, contact, and outcome logged automatically. Your CRM stays clean
+            without anyone touching it.</p>
+        </li>
+        <li class="cap-item">
+          <div class="cap-name">
+            Follow-Up Sequences
+            <span class="cap-tag">Timed · Personalised · Persistent</span>
+          </div>
+          <p class="cap-desc">Leads that go quiet don't stay quiet. Timed, personalised follow-ups keep your pipeline
+            warm without manual chasing.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ──────────────────────────────────── -->
+  <section id="how">
+    <div class="how-header">
+      <div class="how-section-label"></div>
+      <h2 class="how-headline reveal">
+        Live in days,<br><em>not months.</em>
+      </h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-big-num" aria-hidden="true">1</span>
+        <span class="step-num">01</span>
+        <div class="step-title">We learn<br>your business</div>
+        <p class="step-desc">You share your services, tone, common questions, and workflows. We translate that into a
+          trained reception model — no technical work on your end.</p>
+      </div>
+      <div class="step" style="padding-left: 3rem;">
+        <span class="step-big-num" aria-hidden="true">2</span>
+        <span class="step-num">02</span>
+        <div class="step-title">We connect<br>your WhatsApp</div>
+        <p class="step-desc">Linked to your official WhatsApp Business number via the Meta API. Your existing number,
+          your existing conversations. No new accounts needed.</p>
+      </div>
+      <div class="step" style="padding-left: 3rem;">
+        <span class="step-big-num" aria-hidden="true">3</span>
+        <span class="step-num">03</span>
+        <div class="step-title">Go live,<br>stay in control</div>
+        <p class="step-desc">You review, adjust the model, and monitor from your dashboard. The AI runs autonomously —
+          and escalates to you exactly when you want it to.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOR WHO ────────────────────────────────────────── -->
+  <section id="who" class="on-dark">
+    <div class="who-left">
+      <div class="who-section-label"></div>
+      <h2 class="who-headline reveal">
+        Built for businesses<br>
+        <em>WhatsApp runs.</em>
+      </h2>
+      <ul class="who-list">
+        <li class="who-item">Real estate agencies managing high inquiry volumes</li>
+        <li class="who-item">Medical clinics and wellness centres doing virtual booking</li>
+        <li class="who-item">Education consultancies and coaching businesses</li>
+        <li class="who-item">Financial advisors and insurance brokers</li>
+        <li class="who-item">Retail and D2C brands with large WhatsApp customer lists</li>
+        <li class="who-item">Legal, CA, and professional service firms</li>
+        <li class="who-item">Hospitality, events, and appointment-based services</li>
+      </ul>
+    </div>
+    <div class="who-right">
+      <p class="who-pull">
+        "If your business already runs on WhatsApp, Agentic LX is not an addition to your workflow — it <em>is</em> your
+        workflow, automated."
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── PROOF ──────────────────────────────────────────── -->
+  <section id="proof">
+    <div class="proof-header">
+      <h2 class="proof-headline reveal">
+        Early adopters.<br>
+        <em>Real results.</em>
+      </h2>
+      <div class="proof-section-label"></div>
+    </div>
+    <div class="testimonials">
+      <div class="testi">
+        <div class="testi-rule"></div>
+        <p class="testi-text">"We went from missing half our weekend inquiries to responding to every single one within
+          seconds. Our pipeline has never looked healthier."</p>
+        <div class="testi-author"><strong>Arjun Mehta</strong> — Director, Skyline Realty</div>
+      </div>
+      <div class="testi">
+        <div class="testi-rule"></div>
+        <p class="testi-text">"Our patients no longer wait until Monday to book. Appointments fill up faster, and our
+          staff starts each day with zero inbox overload."</p>
+        <div class="testi-author"><strong>Dr. Priya Nair</strong> — Founder, Nair Wellness Clinic</div>
+      </div>
+      <div class="testi">
+        <div class="testi-rule"></div>
+        <p class="testi-text">"The setup took less than a week. The AI sounds exactly like our best consultant — without
+          the salary."</p>
+        <div class="testi-author"><strong>Rajan Acharya</strong> — Partner, Vertex Education</div>
+      </div>
+      <div class="testi">
+        <div class="testi-rule"></div>
+        <p class="testi-text">"We handle 4× the lead volume with the same team. Agentic LX is the closest thing to
+          hiring an invisible senior employee."</p>
+        <div class="testi-author"><strong>Simran Luthra</strong> — Head of Growth, Bloom Insurance</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ────────────────────────────────────── -->
+  <section id="testimonials">
+    <div class="testi-deco-quote" aria-hidden="true">&ldquo;</div>
+    <div class="testi-grid">
+
+      <div class="testi-col">
+        <p class="testi-quote-text">&ldquo;Tripled our show-up rate within 30 days. Leads that used to go cold are now
+          booked before morning.&rdquo;</p>
+        <hr class="testi-thin-rule" aria-hidden="true">
+        <div class="testi-attrib">
+          <strong>Siddharth R.</strong>
+          Founder, PropEdge
+        </div>
+      </div>
+
+      <div class="testi-col">
+        <p class="testi-quote-text">&ldquo;Our customers don&rsquo;t know they&rsquo;re talking to AI. That&rsquo;s the
+          point.&rdquo;</p>
+        <hr class="testi-thin-rule" aria-hidden="true">
+        <div class="testi-attrib">
+          <strong>Priya M.</strong>
+          CEO, Studiocraft Interiors
+        </div>
+      </div>
+
+      <div class="testi-col">
+        <p class="testi-quote-text">&ldquo;1,400 leads qualified. Zero keyboards touched.&rdquo;</p>
+        <hr class="testi-thin-rule" aria-hidden="true">
+        <div class="testi-attrib">
+          <strong>Arjun K.</strong>
+          MD, Kapoor Automobiles
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── PRICING ─────────────────────────────────────────── -->
+  <section id="pricing">
+    <h2 class="pricing-headline reveal">
+      One price.<br>
+      No surprises.
+    </h2>
+
+    <div class="pricing-cols">
+
+      <!-- Starter -->
+      <div class="pricing-col">
+        <span class="pricing-tier">Starter</span>
+        <div class="pricing-price">$69</div>
+        <span class="pricing-period">per month</span>
+        <ul class="pricing-features">
+          <li>Up to 500 conversations / mo</li>
+          <li>Instant reply &amp; lead qualification</li>
+          <li>Appointment booking</li>
+          <li>CRM logging</li>
+          <li>1 WhatsApp number</li>
+          <li>Email support</li>
+        </ul>
+        <a href="#cta" class="pricing-cta-link">Get started &rarr;</a>
+      </div>
+
+      <!-- Growth (most chosen) -->
+      <div class="pricing-col">
+        <span class="pricing-tier">Growth</span>
+        <span class="pricing-most-chosen">&middot; most chosen &middot;</span>
+        <div class="pricing-price">$129</div>
+        <span class="pricing-period">per month</span>
+        <ul class="pricing-features">
+          <li>Up to 2,000 conversations / mo</li>
+          <li>Everything in Starter</li>
+          <li>Follow-up sequences</li>
+          <li>Multi-language support</li>
+          <li>Priority onboarding</li>
+          <li>Dedicated account manager</li>
+        </ul>
+        <a href="#cta" class="pricing-cta-link">Get started &rarr;</a>
+      </div>
+
+      <!-- Scale -->
+      <div class="pricing-col">
+        <span class="pricing-tier">Scale</span>
+        <div class="pricing-price">$249</div>
+        <span class="pricing-period">per month</span>
+        <ul class="pricing-features">
+          <li>Unlimited conversations</li>
+          <li>Everything in Growth</li>
+          <li>Up to 5 WhatsApp numbers</li>
+          <li>Custom AI persona &amp; tone</li>
+          <li>Advanced analytics dashboard</li>
+          <li>SLA-backed support</li>
+        </ul>
+        <a href="#cta" class="pricing-cta-link">Get started &rarr;</a>
+      </div>
+
+    </div>
+
+    <p class="pricing-tagline">
+      14-day free trial
+      <span>&middot;</span>
+      No credit card
+      <span>&middot;</span>
+      Live in 48 hours
+    </p>
+  </section>
+
+  <!-- ─── FINAL CTA ─────────────────────────────────────── -->
+  <section id="cta">
+    <!-- Ambient rotating copper ring -->
+    <div class="cta-circle" aria-hidden="true"></div>
+
+    <div class="cta-inner">
+      <h2 class="cta-headline reveal">Your business<br>never sleeps.</h2>
+      <span class="cta-headline-em reveal">Neither does your AI.</span>
+      <p class="cta-sub">Join the businesses closing deals while they sleep.</p>
+      <a href="https://wa.me/message/agenticlx" class="cta-wa-link" id="cta-whatsapp">Start on WhatsApp &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-main">
+      <!-- Col 1: Brand -->
+      <div>
+        <a href="#" class="footer-brand">Agentic<span>.</span>LX</a>
+        <p class="footer-tagline">AI Reception &middot; WhatsApp-First</p>
+      </div>
+
+      <!-- Col 2: Product -->
+      <div>
+        <span class="footer-col-label">Product</span>
+        <ul class="footer-col-links">
+          <li><a href="#solution">Capabilities</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#who">Who it's for</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Company -->
+      <div>
+        <span class="footer-col-label">Company</span>
+        <ul class="footer-col-links">
+          <li><a href="#testimonials">Clients</a></li>
+          <li><a href="#proof">Results</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: CTA -->
+      <div>
+        <span class="footer-col-label">Get in touch</span>
+        <a href="https://wa.me/message/agenticlx" class="footer-wa-link">WhatsApp Us &rarr;</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">Built for businesses that close while they sleep. &copy; 2026 Agentic LX</p>
+      <span class="footer-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        All systems operational
+      </span>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ────────────────────────────────────────── -->
+  <script>
+    (function () {
+
+      /* ── Custom cursor ─────────────────────────── */
+      const cur = document.createElement('div');
+      cur.id = 'cursor';
+      document.body.appendChild(cur);
+      document.addEventListener('mousemove', e => {
+        cur.style.left = e.clientX + 'px';
+        cur.style.top = e.clientY + 'px';
+      });
+
+      /* ── Page-load staggered fade-in ────────────── */
+      const loadTargets = [
+        'nav',
+        '.hero-left h1',
+        '.hero-left .hero-rule',
+        '.hero-left .hero-sub',
+        '.hero-left .hero-actions',
+        '.hero-right',
+      ];
+      loadTargets.forEach((sel, i) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        el.classList.add('load-fade');
+        el.style.animationDelay = (i * 80) + 'ms';
+      });
+
+      /* ── Scroll reveal ───────────────────────────── */
+      const revealEls = document.querySelectorAll(
+        '.reveal, .cap-item, .prob-list-item, .step, .testi, .testi-col, .pricing-col'
+      );
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const siblings = Array.from(e.target.parentElement.children)
+              .filter(c => c.classList.contains(e.target.classList[0]));
+            const idx = siblings.indexOf(e.target);
+            e.target.style.transitionDelay = (idx * 80) + 'ms';
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => observer.observe(el));
+
+      /* ── Nav scroll class ────────────────────────── */
+      const siteNav = document.getElementById('site-nav');
+      window.addEventListener('scroll', () => {
+        siteNav.classList.toggle('scrolled', window.scrollY > 60);
+      }, { passive: true });
+
+    })();
+  </script>
+</body>
+
+</html>
